@@ -1,0 +1,14 @@
+{
+  "name": "nebula-core-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "@runwayml/sdk": "^3.2.0",
+    "openai": "^5.10.2"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nebula Core</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar">
+        <div class="brand-wrap">
+          <div class="brand-mark">✦</div>
+          <div>
+            <div class="eyebrow">Single-repo AI app</div>
+            <h1>Nebula Core</h1>
+          </div>
+        </div>
+
+        <button id="newThreadBtn" class="ghost-btn full">+ New thread</button>
+
+        <section class="panel">
+          <div class="panel-label">Modes</div>
+          <div class="mode-grid">
+            <button class="mode-btn active" data-mode="chat">Chat</button>
+            <button class="mode-btn" data-mode="image">Image</button>
+            <button class="mode-btn" data-mode="video">Video</button>
+          </div>
+        </section>
+
+        <section class="panel stats-panel">
+          <div class="panel-label">Status</div>
+          <div class="status-row"><span>Backend</span><span id="backendBadge" class="badge idle">Checking…</span></div>
+          <div class="status-row"><span>Model mode</span><span id="modeBadge" class="badge">Chat</span></div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-label">Recent prompts</div>
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">AI workspace</div>
+            <h2 id="headline">Chat with Nebula Core</h2>
+          </div>
+          <div class="top-actions">
+            <button id="clearChatBtn" class="ghost-btn">Clear</button>
+          </div>
+        </header>
+
+        <section id="messages" class="messages"></section>
+
+        <form id="composerForm" class="composer">
+          <label class="composer-shell">
+            <textarea id="promptInput" rows="1" placeholder="Ask anything, brainstorm, code, summarize…"></textarea>
+          </label>
+          <div class="composer-actions">
+            <div class="hint" id="modeHint">Mode: Chat</div>
+            <button class="send-btn" type="submit">Generate</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="meta"></div>
+        <div class="bubble"></div>
+      </article>
+    </template>
+
+    <script src="/script.js" defer></script>
+  </body>
+</html>
